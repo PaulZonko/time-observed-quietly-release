@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" class="quiet-time observed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A quiet visual clock showing where you are in time, from the current second to the current year. Free, private and browser-based.">
+  <title>Time Observed Quietly | quietlyexisting.uk</title>
+  <link rel="stylesheet" href="time.css">
+  <link rel="icon" href="data:,">
+  <script src="time-grid.js" defer></script>
+  <script src="time-controls.js" defer></script>
+  <script src="observed.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>time observed quietly<span>.</span></h1>
+      <p class="observed-phrase">The day, gently unfolding.</p>
+    </header>
+    <div class="field" id="time-layers">
+      <div class="layer seconds"><span class="layer-label"><span class="sr-only">Seconds: </span><span data-time-value="seconds"></span></span><div class="marks" aria-hidden="true"></div></div>
+      <div class="layer minutes"><span class="layer-label"><span class="sr-only">Minutes: </span><span data-time-value="minutes"></span></span><div class="marks" aria-hidden="true"></div></div>
+      <div class="layer hours"><span class="layer-label"><span class="sr-only">Hours: </span><span data-time-value="hours"></span></span><div class="marks" aria-hidden="true"></div></div>
+      <div class="calendar-rows" role="group" aria-label="Calendar progress">
+        <div class="calendar-row">
+          <span class="layer-label"><span class="sr-only">Day of the week: </span><span data-date-value="weekday"></span></span>
+          <div class="calendar-blocks" aria-hidden="true"></div>
+          <meter class="sr-only" aria-label="Week elapsed, starting Monday" min="0" max="1" value="0"></meter>
+        </div>
+        <div class="calendar-row">
+          <span class="layer-label"><span class="sr-only">Day of the month: </span><span data-date-value="day"></span></span>
+          <div class="calendar-blocks" aria-hidden="true"></div>
+          <meter class="sr-only" aria-label="Month elapsed" min="0" max="1" value="0"></meter>
+        </div>
+        <div class="calendar-row">
+          <span class="layer-label"><span class="sr-only">Month of the year: </span><span data-date-value="month"></span></span>
+          <div class="calendar-blocks" aria-hidden="true"></div>
+          <meter class="sr-only" aria-label="Year elapsed" min="0" max="1" value="0"></meter>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" id="show-labels" class="quiet-icon-button" aria-label="Hide time and date values" aria-controls="time-layers" aria-pressed="true" data-tooltip="Hide time and date values">
+        <svg class="eye-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M1 8s2.5-4.25 7-4.25S15 8 15 8s-2.5 4.25-7 4.25S1 8 1 8Z"/>
+          <circle cx="8" cy="8" r="1.75"/>
+          <path class="eye-slash" d="m2 2 12 12"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+  <div class="observed-info">
+    <button type="button" id="info-button" class="quiet-icon-button" aria-label="About Time Observed Quietly" aria-controls="info-note" aria-expanded="false"><span class="info-icon" aria-hidden="true">i</span></button>
+    <aside id="info-note" aria-labelledby="info-heading" tabindex="0" hidden>
+      <h2 id="info-heading">About</h2>
+      <p>I made this as a quiet way to see where we are in time, from the current second to the current year.</p>
+      <p>The six layers represent seconds, minutes, hours, days of the week, days in the month and months in the year.</p>
+      <p>Filled marks represent the past. Pink represents the present. Outlined marks represent the time still to come.</p>
+      <p>The eye symbol reveals or hides the precise values.</p>
+      <p>It's free. There are no accounts, no adverts and no tracking.</p>
+      <p><strong>Made for myself. Shared with everyone.</strong></p>
+      <hr>
+      <h2>A small note</h2>
+      <p>This tool uses your device's local date and time. It is provided as-is for everyday use and should not be relied upon for safety-critical purposes.</p>
+    </aside>
+  </div>
+</body>
+</html>

@@ -114,7 +114,7 @@ header p { margin: .6rem 0 0; color: var(--muted); }
   line-height: 1.4;
   min-block-size: 1.4em;
 }
-.layer-labels-hidden [data-time-value] { opacity: 0; }
+.layer-labels-hidden :is([data-time-value], [data-date-value]) { opacity: 0; }
 .layer { --rows: 5; --ink: var(--seconds, #c4d6c9); }
 .minutes { --ink: var(--minutes, #9cb5a4); }
 .hours { --rows: 2; --ink: var(--hours, #769583); }
